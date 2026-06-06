@@ -1,0 +1,4 @@
+control,pair,expected_direction,aggregate_divergence,max_near_empty_frac,interpretation
+low-effect real anchor,llama_13b_4bit_llama_13b,low aggregate divergence,0.2754453019887053,0.0066666666666666,same model family with quantization; supports aggregate near-equivalence calibration
+ordinary cross-family context,flant5_xxl_llama_13b_4bit,intermediate aggregate divergence,0.5993299102679325,0.1066666666666666,context point for non-control cross-family separation
+real high-divergence positive anchor,gpt2_xl_dialogpt,very high aggregate divergence,0.9991066690797032,0.9685685685685684,"degenerate-output positive control; validates detection of an obvious output-distribution failure, not localized semantic truth"

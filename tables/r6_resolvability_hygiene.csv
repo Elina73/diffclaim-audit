@@ -1,0 +1,7 @@
+variant,z,unresolvable,adj_total,unres_pct,clusters
+floored,1.96,20,26,76.92307692307692,7
+floored,2.0,21,26,80.76923076923077,6
+floored,3.0,23,26,88.46153846153847,4
+raw_std_optimistic,2.0,21,26,80.76923076923077,6
+drop_nest1,2.0,20,24,83.33333333333333,5
+drop_dialogpt_degen,2.0,21,25,84.0,5

@@ -1,0 +1,2 @@
+metric,icc_1_1,within_run_sd,between_group_sd,between_group_sd_anova,runtorun_cv_median_pct,drift_median_pct,drift_max_pct,n_groups,n_reruns,n_rerun_pairs,pooled_pearson_all,pooled_pearson_inband,topic_n,topic_median_spearman,topic_frac_gt0p3,topic_frac_neg,std_figure_path,std_matched_maxfile,std_matched_csv,std_matched_relgap_pct
+aggregate,0.9967,0.0127,0.2277,0.2189,1.677,1.696,15.51,48,132,175,0.995,0.655,23,0.0895,0.0,0.261,0.0081,0.0123,0.0119,3.15

@@ -1,0 +1,5 @@
+label,n_pairs,n_chap_any,n_chap_dense,rawPC1_dense,rawPC12_dense,effdim_dense,abscorr_PC1_level,residPC1_dense,residPC1_colz,resid_effdim_dense,resid_null_med,resid_null_p95,resid_above_null,levelclone_PC1,shuffle_null_PC1_med,median_within_pair_cv
+full_firstatom_allpairs,22,22,18,93.851,95.51,1.135,1.0,26.656,23.021,6.732,23.14,29.627,False,95.143,16.968,0.08
+full_firstatom_no_dialogpt,21,22,18,90.126,92.813,1.229,1.0,26.711,23.075,6.716,23.285,29.294,False,92.138,17.246,0.08
+densest8_firstatom,8,22,20,98.868,99.297,1.023,1.0,36.748,30.224,4.117,48.609,61.159,False,98.788,27.772,0.045
+hygiene_firstatom_k2_matched,10,22,20,91.802,94.491,1.185,1.0,31.11,27.077,5.126,30.867,40.932,False,93.466,24.143,0.096

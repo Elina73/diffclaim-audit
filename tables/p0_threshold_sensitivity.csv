@@ -1,0 +1,13 @@
+granularity,threshold,max_measured_splithalf,max_sb_corrected,measured_pass,sb_estimate_pass
+aggregate,0.5,1.0,1.0,True,True
+aggregate,0.6,1.0,1.0,True,True
+aggregate,0.7,1.0,1.0,True,True
+aggregate,0.8,1.0,1.0,True,True
+chapter,0.5,0.4678493004579961,0.6374623066714253,False,True
+chapter,0.6,0.4678493004579961,0.6374623066714253,False,True
+chapter,0.7,0.4678493004579961,0.6374623066714253,False,False
+chapter,0.8,0.4678493004579961,0.6374623066714253,False,False
+topic,0.5,0.0692476608313505,0.129525952439325,False,False
+topic,0.6,0.0692476608313505,0.129525952439325,False,False
+topic,0.7,0.0692476608313505,0.129525952439325,False,False
+topic,0.8,0.0692476608313505,0.129525952439325,False,False

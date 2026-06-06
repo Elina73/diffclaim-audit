@@ -1,0 +1,354 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{mathtools}
+\usepackage{microtype}
+\usepackage{cite}
+\usepackage[hidelinks]{hyperref}
+
+% ---- theorem environments ----
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+\newtheorem{assumption}{Assumption}
+
+% ---- macros (subset of the main-paper preamble; kept identical so notation matches) ----
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\E}{\mathrm{E}}
+\newcommand{\reals}{\mathbf{R}}
+\newcommand{\integers}{\mathbf{Z}}
+\newcommand{\calf}{\mathcal{F}}
+\newcommand{\calx}{\mathcal{X}}
+\newcommand{\caly}{\mathcal{Y}}
+\newcommand{\calS}{\mathcal{S}}
+\newcommand{\cals}{\mathcal{S}}
+\newcommand{\calr}{\mathcal{R}}
+\newcommand{\enc}{\mathrm{ENC}}
+\newcommand{\dec}{\mathrm{DEC}}
+\newcommand{\bx}{\mathbf{x}}
+\newcommand{\mx}{\mathbf{x}}
+\newcommand{\mz}{\mathbf{z}}
+\providecommand{\myparab}[1]{\smallskip\noindent\textbf{#1}}
+\providecommand{\mypara}[1]{\smallskip\noindent\emph{#1}}
+
+\title{\textbf{Companion Technical Report}\\[2pt]
+Formal Derivations for the Divergence Instrument:\\
+Total-Variation Target Alignment and Tree-Wasserstein Geometry\\
+\large for Taxonomy-Localized Black-Box LLM Divergence}
+
+\author{Yinan Liu, Tengfei Ma, Weimin Lyu, Xinyu Dong, Xiaojie Fan,\\
+Rachel Wong, Richard N. Rosenthal, Henry Lam, Fusheng Wang}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent This technical report accompanies the paper \emph{``When `Where Do Two
+Models Differ' Does Not Reproduce: A Reliability Audit, Drift Monitor, and
+113\,GB Benchmark for Black-Box LLM Divergence Claims.''} It collects the formal
+derivations that the main paper deliberately defers: (i) the sense in which the
+$k$-subset distinguisher objective \emph{targets} a total-variation (TV) contrast
+between two models, under explicitly stated modeling assumptions; and (ii) the
+classical tree-Wasserstein\,$=$\,weighted-$\ell_1$ identity used to give the
+taxonomy-set geometry a searchable vector representation, together with the
+$\ell_1\!\to\!\ell_2$ embedding and the Bayesian-optimization/Siamese acquisition
+that gathered the paired responses. We state every modeling step as an
+assumption or approximation rather than a theorem about LLMs. \textbf{None of the
+audit conclusions in the main paper depend on these derivations being exact}: the
+reliability-and-validity audit is conducted on the instrument as \emph{defined}
+by Eq.~\eqref{eqn:fksubset}, and the acquisition layer is a data-collection
+vehicle only---under an equal-budget comparison, random topic selection is
+competitive, so we make no efficiency or discovery claim for it.
+\end{abstract}
+
+\section{Purpose and relation to the main paper}
+\label{sec:purpose}
+The main paper adopts an existing taxonomy-structured divergence pipeline as a
+\emph{fixed measurement instrument} and audits whether its outputs are reliable
+and valid; it states the instrument precisely but moves the supporting algebra
+here to respect length limits. This report supplies that algebra. Two cautions
+frame everything below.
+\begin{itemize}
+\item \emph{Target vs.\ estimator.} A principled \emph{target} (a quantity worth
+estimating) does not guarantee a \emph{reliable estimator} at realistic query
+budgets. The main paper's central findings are about reliability/validity of the
+estimator; the derivations here justify only the target, and are not used to
+license any localized claim.
+\item \emph{Adopted, not contributed.} The tree-Wasserstein geometry, the
+$\ell_1\!\to\!\ell_2$ embedding, and the Bayesian-optimization search are
+off-the-shelf components used to \emph{collect} the audited responses. Under a
+strict equal-budget comparison random topic selection is competitive with the
+adaptive sampler (main paper, R4), so this report makes no query-efficiency or
+discovery claim for the acquisition layer.
+\end{itemize}
+
+\section{Setup, notation, and the \texorpdfstring{$k$}{k}-subset distinguisher objective}
+\label{sec:setup}
+Let $M_1,\dots,M_\ell$ be question-answering LLMs ($\ell=13$ in our corpus). Let
+$\calx,\caly$ be the (discrete) spaces of questions and answers, and
+$D(y_1,y_2)$ a distance between answers; in practice $D$ is the cosine distance
+of sentence embeddings~\cite{reimers-2019-sentence-bert}. A domain is a
+\emph{topic tree} $\Tr$ (e.g.\ ICD-10 chapters in medicine, NGSS strands in K--12
+science) whose leaves $S$ are fine-grained topics; each question is associated
+with a subset of leaves.
+
+Fix two models $M_1,M_2$ and a topic subset $T\subseteq S$. Assuming a fixed
+generator $Q(T)$ that produces questions for $T$ (a reliable LLM prompted with
+$T$ and its path to the root), the divergence localized at $T$ is the expected
+pairwise answer distance
+\begin{equation}\label{eqn:objective}
+f(T)\;=\;\E_{X\sim Q(T)}\!\big[D\big(M_1(X),M_2(X)\big)\big].
+\end{equation}
+The whole-corpus aggregate is $f(S)$. The \emph{top-$m$ $k$-subset
+distinguisher} problem seeks the $m$ most divergent size-$k$ topic sets,
+\begin{equation}\label{eqn:fksubset}
+\max_{\substack{T_1,\dots,T_m\subseteq S\\ |T_i|=k,\; T_i\ \mathrm{distinct}}}
+\;\sum_{i\le m}\E_{X\sim Q(T_i)}\!\big[D\big(M_1(X),M_2(X)\big)\big],
+\end{equation}
+which is exactly the localization target whose reproducibility the main paper
+interrogates: which regions of $\Tr$ a practitioner would flag as ``where the
+two models differ most.''
+
+\section{Target alignment with total variation (under modeling assumptions)}
+\label{sec:tv}
+Viewing each model as a distribution over answers, the canonical distance
+between $M_1,M_2$ is total variation (TV): for $P,Q$ on support $\calS$,
+$\|P-Q\|_{\mathrm{TV}}=\tfrac12\sum_{s\in\calS}|P(s)-Q(s)|$. TV is the quantity
+one would \emph{want} a label-free divergence to estimate. The next proposition
+records the sense in which \eqref{eqn:fksubset} targets TV. We stress that it
+holds \emph{under stated assumptions and approximations}, that it is an
+order/dominance statement rather than an identity, and that we do \emph{not}
+claim the pipeline computes TV for real LLMs.
+
+\begin{proposition}[Target alignment, under modeling assumptions]\label{prop:tv}
+Under assumptions \textnormal{(T1)--(T3)} below, the top-$m$ distinguisher
+objective \eqref{eqn:fksubset} \emph{targets}, and is order-consistent with, a
+topic-stratified embedding-space surrogate of $\|P-Q\|_{\mathrm{TV}}$ (up to an
+unidentified, monotone scale): the surrogate is dominated by its leading topic
+terms, which are exactly the terms \eqref{eqn:fksubset} maximizes. This is a
+statement about \emph{ranking} alignment, not about computing TV itself.
+\end{proposition}
+
+\begin{proof}[Derivation]
+We link TV to \eqref{eqn:fksubset} through three modeling steps, each an
+approximation stated as such.
+
+\myparab{(T1) Semantic stratification (principle: stratified sampling).}
+Model the generative chain as $T\!\to\!x\!\to\!y$: a question $x$ depends on its
+topics $T$, and an answer $y$ on $x$. The topics act as strata, restricting the
+otherwise unstructured search for ``problematic'' prompts to interpretable
+regions of $\Tr$. Conditioning on $T$ rewrites TV as a topic-weighted sum,
+\begin{equation}\label{eqn:t1}
+\|P-Q\|_{\mathrm{TV}}
+=\tfrac12\sum_{T,x,y}\big|P(T,x,y)-Q(T,x,y)\big|
+=\tfrac12\sum_T\Pr[T]\Big(\sum_{x,y}\Pr[x\mid T]\,\big|P(y\mid x)-Q(y\mid x)\big|\Big),
+\end{equation}
+which is exact when the two models share the question-generation marginals
+$\Pr[T]$ and $\Pr[x\mid T]$ and differ only in the answer law $P(y\mid x)$ (a
+modeling assumption; otherwise the right-hand side upper-bounds TV).
+
+\myparab{(T2) Embedding distance as a working sufficient statistic (KDE;
+modeling assumption).} Treating answers as discrete is brittle---a one-word
+change makes two answers ``completely different.'' Moving answers to a
+continuous embedding space, $\|P-Q\|_{\mathrm{TV}}=\tfrac12\int_y|P(y)-Q(y)|\,dy$,
+we estimate the inner TV by a kernel density estimate. We then \emph{assume},
+as a modeling choice rather than a theorem, that under a KDE on answer
+embeddings in the single-answer-per-question setting the TV estimate depends on
+the two answers only through their embedding
+distance (cf.~\cite{devroye2018total} for related TV-versus-distance results), giving
+\begin{equation}\label{eqn:toembed}
+\sum_T\Pr[T]\Big(\sum_{x,y}\Pr[x\mid T]\,\big|P(y\mid x)-Q(y\mid x)\big|\Big)
+\;\approx\;\sum_T\Big(\E_{X\mid T}\big\|y_P(X)-y_Q(X)\big\|_{\mathrm{embed}}\Big)\Pr[T]
+\;=\;\sum_T U(T)\,\Pr[T],
+\end{equation}
+where $U(T):=\E_{X\mid T}\|y_P(X)-y_Q(X)\|_{\mathrm{embed}}$. This is the central
+unverified bridge: it is posited, not established, for real answer
+distributions, and only in the one-answer-per-question regime.
+
+\myparab{(T3) Leading-term dominance (principle: skew/Laplacian structure).}
+Across topics, $U(T)$ is typically heavy-tailed: two reasonable models agree on
+easy topics but can diverge sharply on a few hard
+ones~\cite{huh2024platonic}. The mass of $\sum_T U(T)\Pr[T]$ is then
+\emph{dominated} by its largest terms, and maximizing over the top-$m$ size-$k$
+sets selects exactly those terms:
+\begin{equation}\label{eqn:t3}
+\max_{\substack{T_1,\dots,T_m\subseteq S\\ |T_i|=k,\ \mathrm{distinct}}}
+\;\sum_{i\le m} U(T_i)
+\;=\;
+\max_{\substack{T_1,\dots,T_m\subseteq S\\ |T_i|=k,\ \mathrm{distinct}}}
+\;\sum_{i\le m} f(T_i),
+\end{equation}
+recovering \eqref{eqn:fksubset}. Hence \eqref{eqn:fksubset} is order-consistent
+with the surrogate $\sum_T U(T)\Pr[T]$ of TV. \qedhere
+\end{proof}
+
+\myparab{Honesty on the bridge.} Proposition~\ref{prop:tv} is an
+\emph{approximate, assumption-laden} ranking link, not an identity: the
+KDE sufficient-statistic step (T2) is a modeling assumption, not a proved
+result, and holds only under one answer per question; the skew assumption (T3)
+is empirical; and the scale constant in $D$ is unidentified, so the surrogate is
+at best an \emph{ordinal} proxy for TV, not TV itself. We therefore make no
+claim that the objective \emph{recovers} TV. This is precisely why the
+downstream audit is needed and is designed not to lean on the bridge. With more
+compute (multiple answers per question), the embedding distance need no longer
+be a sufficient statistic and a more careful search for the leading terms of
+$U(T)$ is required; we flag this as a generalization, not a closed result.
+
+\section{Tree-set geometry: tree earth-mover distance equals weighted \texorpdfstring{$\ell_1$}{l1}}
+\label{sec:tree}
+The objective \eqref{eqn:fksubset} requires comparing topic subsets. A flat
+binary/$\ell_2$ encoding treats sibling topics as no closer than distant ones;
+for mutually exclusive sets $S_1=\{1,3\}$, $S_2=\{2,4\}$, $S_3=\{5,6\}$ on a tree
+whose leaves $1$--$2$ and $3$--$4$ are siblings, a flat encoding makes all three
+equidistant, yet $S_1,S_2$ are intuitively closer than $S_1,S_3$. We instead
+measure subset distance with an earth-mover distance on the tree.
+
+\begin{definition}[Tree earth-mover distance]\label{def:emd}
+Let $G=(V,E)$ be the tree with shortest-path metric $D_G$, and let
+$V_1,V_2\subseteq V$ have equal cardinality, with $\calf$ the set of bijections
+between them. The earth-mover distance is
+\begin{equation}\label{eqn:emd}
+\mathrm{EMD}(V_1,V_2)=\min_{\phi\in\calf}\sum_{u\in V_1} D_G\big(u,\phi(u)\big).
+\end{equation}
+\end{definition}
+
+\noindent $\mathrm{EMD}$ is the optimal cost of moving the elements of $V_1$ onto
+those of $V_2$ along tree edges; this is a \emph{tree-Wasserstein} distance
+(optimal transport with a tree-metric ground cost). It is classical that
+tree-Wasserstein equals a \emph{weighted} $\ell_1$ distance on a node-indexed
+encoding of the measures~\cite{indyk2003fast,le2019tree,takezawa2021supervised};
+entropically regularized optimal transport~\cite{cuturi2013sinkhorn} is an
+alternative when no tree is available. We make this explicit via a sum-encoding.
+
+\begin{definition}[Sum-encoding]\label{def:sum}
+For a leaf subset $T$, the sum-encoding $\Psi(T)$ assigns to each non-root node
+$v\in V$ the count
+$\Psi(T)_v=\big|\{w\in T:\ v\ \text{is an ancestor of }w\}\big|$
+(a node is its own ancestor). Writing the counts as a vector over the
+nodes of $\Tr$ gives $\Psi(T)\in\integers_{\ge 0}^{|V|}$ (the root coordinate
+equals $|T|$ and cancels in differences of equal-size sets). Let $w_v$ be the
+length of the edge joining a non-root node $v$ to its parent (so $D_G$ is induced
+by these lengths).
+\end{definition}
+
+\begin{proposition}[Weighted $\ell_1$ realization]\label{prop:sumencode}
+For equal-size leaf subsets $T_1,T_2$,
+\begin{equation}\label{eqn:l1}
+\mathrm{EMD}(T_1,T_2)=\big\|\Psi(T_1)-\Psi(T_2)\big\|_{1,w}
+=\sum_{v\neq\mathrm{root}} w_v\,\big|\Psi(T_1)_v-\Psi(T_2)_v\big|.
+\end{equation}
+In particular, with unit edge lengths this is the plain $\ell_1$ distance
+$\|\Psi(T_1)-\Psi(T_2)\|_1$.
+\end{proposition}
+
+\begin{proof}
+Think of the elements of $T_1$ as red balls and those of $T_2$ as blue balls,
+all initially at leaves; a transport plan pairs each red with a blue, and its
+cost is the total tree-distance travelled, which decomposes additively over
+edges. For a non-root node $v$ with parent edge $e_v$ of length $w_v$, let
+$\Delta_v:=\Psi(T_1)_v-\Psi(T_2)_v$ be the signed imbalance of red vs.\ blue
+balls inside the subtree rooted at $v$.
+
+\emph{Lower bound (necessity).} Any plan must send a net $|\Delta_v|$ units of
+flow across $e_v$: the subtree at $v$ holds $\Psi(T_1)_v$ red and $\Psi(T_2)_v$
+blue balls, so $|\Delta_v|$ of them have no in-subtree partner and must cross
+$e_v$ (red leaving if $\Delta_v>0$, blue entering if $\Delta_v<0$). Distinct
+edges are traversed independently in this count, so the cost of any plan is at
+least $\sum_{v\neq\mathrm{root}} w_v|\Delta_v|=\|\Psi(T_1)-\Psi(T_2)\|_{1,w}$.
+
+\emph{Upper bound (achievability).} Process nodes bottom-up. At each node, pair
+as many co-located red--blue balls as possible; push every still-unmatched ball
+up to the parent along $e_v$. A ball crosses $e_v$ exactly when it belongs to the
+$|\Delta_v|$ imbalance of the subtree at $v$, so the number of crossings of
+$e_v$ is exactly $|\Delta_v|$ and the total cost of this greedy plan equals
+$\sum_{v\neq\mathrm{root}} w_v|\Delta_v|$. Every ball is eventually matched (in
+the worst case at the root, where the global red/blue counts agree since
+$|T_1|=|T_2|$).
+
+The two bounds coincide, giving \eqref{eqn:l1}. \qedhere
+\end{proof}
+
+\noindent\emph{Example.} For the two-tree example of
+Definition~\ref{def:sum} with
+$\Psi(S_1)=(2,1,1,0,1,0,1,0,0,0)$ and $\Psi(S_2)=(2,1,1,0,0,1,0,1,0,0)$ (equal
+coordinate sums, as required for $|S_1|=|S_2|$), one has
+$\|\Psi(S_1)-\Psi(S_2)\|_1=\mathrm{EMD}(S_1,S_2)=4$, while the sibling-aware tree
+distance correctly places $S_1,S_2$ closer than $S_1,S_3$.
+
+\section{A searchable embedding and the acquisition vehicle}
+\label{sec:embed}
+Proposition~\ref{prop:sumencode} represents each topic set as a sparse,
+integer-valued, node-indexed vector whose (weighted) $\ell_1$ geometry is the
+tree-EMD. To search this geometry with Gaussian-process Bayesian optimization
+(BO), which is most natural over a Euclidean domain, we map the $\ell_1$
+representation into $\ell_2$.
+
+\myparab{$\ell_1\!\to\!\ell_2$ embedding (feasibility).} A general low-distortion
+dimension reduction \emph{within} $\ell_1$ is impossible (there is no $\ell_1$
+analogue of Johnson--Lindenstrauss)~\cite{andoni2011near}, and $\ell_1$ does not
+embed isometrically into $\ell_2$~\cite{bourgain1985lipschitz}; but our points
+have special structure that we exploit. \emph{(i)} The set of admissible
+topic sets is finite, so we only need a finite-point embedding rather than the
+whole space. \emph{(ii)} The encodings are integer-valued, bounded, and sparse.
+Concretely, each coordinate of $\Psi(T)$ lies in $\{0,1,\dots,k\}$; a unitary
+encoding maps the value $j$ to $j$ ones followed by zeros, so that the squared
+$\ell_2$ distance between unitary codes equals the $\ell_1$ distance of the
+originals. Unitary coding inflates the dimension from $|V|-1$ to $k(|V|-1)$, after
+which a Johnson--Lindenstrauss
+projection~\cite{venkatasubramanian2011johnson,indyk20178,bourgain1985lipschitz}
+reduces it to $O\!\big((k\log n)/\epsilon^2\big)$ while preserving distances up
+to $1\pm\epsilon$. This yields a Euclidean target $g(\mx)\equiv f(\psi^{-1}(\mx))$.
+
+\myparab{Practical realization (Siamese encoder/decoder).} In practice the
+embedding $\psi$ and its decoder $\psi^{-1}$ are trained jointly as a Siamese
+network of MLPs $(\enc,\dec)$: for random topic sets $T_1,T_2$ the encoder is
+trained so that $\|\enc(\Psi(T_1))-\enc(\Psi(T_2))\|_2^2\approx\mathrm{EMD}(T_1,T_2)$,
+via the loss $\big(\|\enc(\Psi(T_1))-\enc(\Psi(T_2))\|_2^2-\mathrm{EMD}(T_1,T_2)\big)^2$,
+while $\dec$ is trained to invert $\enc$ (so BO proposals decode back to topic
+sets). Encoder and decoder are trained simultaneously, not sequentially.
+
+\myparab{Acquisition as a data-collection vehicle (no efficiency claim).} A
+standard BO relaxation optimizes
+$\tilde f(\bx)=\E_{\tilde T\sim\sigma(\bx)}[f(\tilde T)]$, where $\tilde T$ is a
+size-$k$ subset sampled without replacement from the element-wise sigmoid
+$\sigma(\bx)$; $\tilde f$ has Euclidean domain and is amenable to GP-based
+BO~\cite{williams2006gaussian,frazier2018tutorial}, with the right-hand side
+estimated by Monte Carlo and a $T$ with $f(T)\ge\tilde f(\bx)$ recoverable by an
+averaging argument~\cite{mitzenmacher2017probability}. We emphasize that this
+acquisition layer exists only to \emph{gather} the paired responses that the
+main paper audits. Under a strict equal-budget comparison, random topic
+selection is competitive with the adaptive sampler (main paper, R4); we
+therefore make \textbf{no} query-efficiency or discovery claim for BO or the
+Siamese embedding. What matters downstream is solely the measured quantity
+\eqref{eqn:fksubset}, whose reliability and validity the main paper examines.
+
+\section{Summary of modeling assumptions}
+\label{sec:assumptions}
+For transparency we list every assumption used above; each is a modeling choice,
+not a theorem about LLMs.
+\begin{itemize}
+\item \textbf{(T1)} The two models share question-generation marginals $\Pr[T]$,
+$\Pr[x\mid T]$ and differ only in the answer law $P(y\mid x)$; otherwise
+\eqref{eqn:t1} is an upper bound on TV, not an equality.
+\item \textbf{(T2)} Under a KDE on answer embeddings with one answer per
+question, the TV estimate depends on the two answers only through their
+embedding distance. \emph{This is the central unverified bridge.}
+\item \textbf{(T3)} $U(T)$ is heavy-tailed across topics, so a few leading terms
+dominate $\sum_T U(T)\Pr[T]$.
+\item \textbf{Scale.} The constant relating $D$ to TV is unidentified; the
+surrogate is ordinal, not cardinal.
+\item \textbf{Geometry/embedding.} Definition~\ref{def:emd} and
+Proposition~\ref{prop:sumencode} are exact classical facts; the
+$\ell_1\!\to\!\ell_2$ step is exact up to the standard JL $1\pm\epsilon$
+distortion.
+\item \textbf{Acquisition.} BO/Siamese are off-the-shelf and used only for data
+collection; no efficiency or discovery claim is made.
+\end{itemize}
+None of the main paper's reliability-and-validity conclusions depend on (T1)--(T3)
+holding: the audit is conducted on the instrument as defined by
+\eqref{eqn:fksubset}.
+
+\bibliographystyle{plain}
+\bibliography{reference}
+
+\end{document}

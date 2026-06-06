@@ -1,0 +1,7 @@
+{
+  "answers": "/vast/home/yliu4/p1_real_localized_anchor_full_100topic_2026-05-30/p1_anchor_answers.parquet",
+  "scored_parquet": "/vast/home/yliu4/p1_real_localized_anchor_full_100topic_2026-05-30/p1_anchor_scored.parquet",
+  "n_rows": 500,
+  "n_scored": 500,
+  "aggregate_divergence": 0.18741830468177795
+}

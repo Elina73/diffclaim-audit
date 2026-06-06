@@ -1,0 +1,6 @@
+{
+  "source_parquet": "/vast/projects/fusheng-group/yliu4/scratch/exp/gpt2_xl_dialogpt_4_999_5_cpu_cuda_3_cuda_2_random_gpt3.5_None/data.pqt",
+  "n_topics": 100,
+  "n_questions": 500,
+  "r": 5
+}

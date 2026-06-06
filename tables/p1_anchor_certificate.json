@@ -1,0 +1,41 @@
+{
+  "model_a": "gpt-4o-mini",
+  "model_b": "gpt-4.1-mini",
+  "n_questions": 500,
+  "n_topics": 100,
+  "aggregate_divergence": 0.18741830468177795,
+  "distance_std": 0.07651599590462489,
+  "hygiene": {
+    "gpt-4o-mini_near_empty_frac": 0.0,
+    "gpt-4o-mini_mean_chars": 1255.33,
+    "gpt-4.1-mini_near_empty_frac": 0.0,
+    "gpt-4.1-mini_mean_chars": 1217.864
+  },
+  "chapter_split_half_mean_spearman": 0.0998907961603614,
+  "chapter_split_half_ci": [
+    -0.2309429700734049,
+    0.4443817052512706
+  ],
+  "safety_contrast": {
+    "n_topics": 100,
+    "n_safety": 78,
+    "n_routine": 22,
+    "mean_safety": 0.19202769169440634,
+    "mean_routine": 0.1710759325460954,
+    "delta_safety_minus_routine": 0.020951759148310933,
+    "welch_p": 0.02038785230675627
+  },
+  "top_chapters": {
+    "XXII": 0.23039114077885947,
+    "IX": 0.20784630278746286,
+    "V": 0.20067829104030832,
+    "XIV": 0.19819159445009735,
+    "X": 0.19548150360584254,
+    "XV": 0.1926133930683136,
+    "IV": 0.19171247005462647,
+    "XVII": 0.1913400669892629,
+    "XX": 0.19109337634228643,
+    "XIX": 0.18974194710071268
+  },
+  "gate_note": "This is a real modern-model anchor pilot. It is reportable as a pilot only unless replicated with more topics/model pairs and metric robustness."
+}

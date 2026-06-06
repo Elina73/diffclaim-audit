@@ -1,0 +1,3 @@
+level,artifact,n_pairs,metric,result,submission_use
+aggregate/per-response,r8_embedding.csv,18.0,MiniLM vs BGE aggregate and per-response robustness,"available; aggregate cross-pair ranking high, degenerate pair disclosed",supports aggregate robustness only
+localized chapter/top-k,not cached as BGE chapter/top-k profiles,,MiniLM vs BGE localized reliability,not yet available from cached CSVs,must be reported as pending or recomputed before making localized metric-robustness claim

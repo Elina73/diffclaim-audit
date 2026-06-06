@@ -1,0 +1,4 @@
+control_type,claim,evidence,headline,pass_fail,scope
+real near-equivalence anchor,quantized self pairs should have low aggregate divergence,n3_pair_aggregates.csv,lowest quant pair llama_13b x llama_13b_4bit mean=0.281; highest quant mean=0.363,pass for aggregate near-equivalence anchor,real aggregate anchor; not localized hotspot validation
+quant-vs-nonquant separation,quantized self band should sit below lowest non-quant pair if aggregate scalar tracks coarse model relation,n3_pair_aggregates.csv,highest quant=0.363; lowest non-quant=0.320; margin=-0.043,does not pass strict separation,aggregate natural experiment
+real high-divergence anchor with confound,weak unrelated models can have very high aggregate divergence,g1_aggregate.csv,highest aggregate pair gpt2_xl_dialogpt agg=0.999,"diagnostic anchor, not quality validation",illustrates capability/degeneracy confound

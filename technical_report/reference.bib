@@ -1,0 +1,866 @@
+% =====================================================================
+% refs.bib  —  ICDM 2026 related-work references
+% All entries verified 2026-05-29 against primary sources (arXiv abstract
+% pages, ACL Anthology, JMLR, dblp, Wiley/BPS DOIs). See VERDICT table in
+% the accompanying handoff for per-citation confidence + source URLs.
+% =====================================================================
+
+% ---------------------------------------------------------------------
+% Model-comparison / model-diffing related work
+% ---------------------------------------------------------------------
+
+% Instruction tuning reduces output diversity. VERIFIED 2026-05-30 (arXiv abstract).
+@misc{peeperkorn2025mindthegap,
+  author = {Peeperkorn, Max and Kouwenhoven, Tom and Brown, Dan and Jordanous, Anna},
+  title  = {Mind the Gap: Conformative Decoding to Improve Output Diversity of
+            Instruction-Tuned Large Language Models},
+  year   = {2025},
+  eprint = {2507.20956},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL}
+}
+
+% MAD (Maximum Discrepancy Competition). VERIFIED.
+% arXiv:2404.08008 is correct; published at ACL 2025 (Long Papers).
+% First author is Kehua Feng (note: the GitHub handle "weiji-Feng" is the
+% same person; the *published* given name is Kehua).
+@inproceedings{feng2025mad,
+  title     = {Sample-Efficient Human Evaluation of Large Language Models via Maximum Discrepancy Competition},
+  author    = {Feng, Kehua and Ding, Keyan and Hongzhi, Tan and Ma, Kede and Wang, Zhihua and Guo, Shuangquan and Yuzhou, Cheng and Sun, Ge and Zheng, Guozhou and Zhang, Qiang and Chen, Huajun},
+  booktitle = {Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages     = {10913--10947},
+  month     = jul,
+  year      = {2025},
+  address   = {Vienna, Austria},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/2025.acl-long.535},
+  note      = {arXiv:2404.08008},
+}
+
+% Crosscoder cross-architecture model diffing. VERIFIED.
+% arXiv:2602.11729, submitted Feb 2026; Jiralerspong & Bricken.
+% Corroborated by arXiv, OpenReview (forum?id=ZB84SvrZB8) and Takara TLDR.
+@misc{jiralerspong2026crosscoder,
+  title  = {Cross-Architecture Model Diffing with Crosscoders: Unsupervised Discovery of Differences Between LLMs},
+  author = {Jiralerspong, Thomas and Bricken, Trenton},
+  year   = {2026},
+  eprint = {2602.11729},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+}
+
+% BehaviorBox. VERIFIED.
+% arXiv:2506.02204, published at ACL 2025 (Long Papers); Tjuatja & Neubig.
+@inproceedings{tjuatja2025behaviorbox,
+  title     = {{B}ehavior{B}ox: Automated Discovery of Fine-Grained Performance Differences Between Language Models},
+  author    = {Tjuatja, Lindia and Neubig, Graham},
+  booktitle = {Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages     = {18851--18873},
+  month     = jul,
+  year      = {2025},
+  address   = {Vienna, Austria},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/2025.acl-long.923},
+  note      = {arXiv:2506.02204},
+}
+
+% Cross-Model Disagreement as a label-free correctness signal. VERIFIED.
+% arXiv:2603.25450, submitted Mar 2026; Gorbett & Jana.
+@misc{gorbett2026crossmodel,
+  title  = {Cross-Model Disagreement as a Label-Free Correctness Signal},
+  author = {Gorbett, Matt and Jana, Suman},
+  year   = {2026},
+  eprint = {2603.25450},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+}
+
+% ---------------------------------------------------------------------
+% Theory anchors: best-arm identification, random search, reliability
+% ---------------------------------------------------------------------
+
+% Best-arm identification (fixed-budget successive rejects). VERIFIED.
+% COLT 2010 (23rd Conf. on Learning Theory), Haifa. dblp: conf/colt/AudibertBM10.
+@inproceedings{audibert2010bestarm,
+  title     = {Best Arm Identification in Multi-Armed Bandits},
+  author    = {Audibert, Jean-Yves and Bubeck, S{\'e}bastien and Munos, R{\'e}mi},
+  booktitle = {Proceedings of the 23rd Conference on Learning Theory (COLT)},
+  pages     = {41--53},
+  year      = {2010},
+  address   = {Haifa, Israel},
+}
+
+% Random search for hyper-parameter optimization. VERIFIED.
+% JMLR vol. 13, pp. 281--305, 2012.
+@article{bergstra2012random,
+  title   = {Random Search for Hyper-Parameter Optimization},
+  author  = {Bergstra, James and Bengio, Yoshua},
+  journal = {Journal of Machine Learning Research},
+  volume  = {13},
+  number  = {10},
+  pages   = {281--305},
+  year    = {2012},
+}
+
+% Spearman-Brown prophecy formula — the two original 1910 papers. VERIFIED.
+% British Journal of Psychology, Vol. 3, Issue 3 (Oct 1910). DOIs from Wiley/BPS.
+@article{spearman1910correlation,
+  title   = {Correlation Calculated from Faulty Data},
+  author  = {Spearman, Charles},
+  journal = {British Journal of Psychology},
+  volume  = {3},
+  number  = {3},
+  pages   = {271--295},
+  year    = {1910},
+  doi     = {10.1111/j.2044-8295.1910.tb00206.x},
+}
+
+@article{brown1910experimental,
+  title   = {Some Experimental Results in the Correlation of Mental Abilities},
+  author  = {Brown, William},
+  journal = {British Journal of Psychology},
+  volume  = {3},
+  number  = {3},
+  pages   = {296--322},
+  year    = {1910},
+  doi     = {10.1111/j.2044-8295.1910.tb00207.x},
+}
+
+% Generalizability theory (the canonical monograph). VERIFIED.
+@book{cronbach1972dependability,
+  title     = {The Dependability of Behavioral Measurements: Theory of Generalizability for Scores and Profiles},
+  author    = {Cronbach, Lee J. and Gleser, Goldine C. and Nanda, Harinder and Rajaratnam, Nageswari},
+  year      = {1972},
+  publisher = {John Wiley and Sons},
+  address   = {New York},
+}
+
+% =====================================================================
+% Measurement-theory bridge: construct validity + reliability-bounds-validity
+% Added for the reliability-AND-validity reframe (intro). VERIFIED 2026-05-30.
+% =====================================================================
+
+% Measurement and Fairness (construct validity/reliability for ML measurement).
+% FAccT 2021, pp. 375-385; arXiv:1912.05511. Jacobs & Wallach.
+@inproceedings{jacobs2021measurement,
+  title     = {Measurement and Fairness},
+  author    = {Jacobs, Abigail Z. and Wallach, Hanna},
+  booktitle = {Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency (FAccT)},
+  pages     = {375--385},
+  year      = {2021},
+  publisher = {Association for Computing Machinery},
+  doi       = {10.1145/3442188.3445901},
+}
+
+% Origin of the correction for attenuation (reliability bounds validity).
+% American Journal of Psychology, 15, 72-101. Spearman 1904.
+@article{spearman1904proof,
+  title   = {The Proof and Measurement of Association between Two Things},
+  author  = {Spearman, Charles},
+  journal = {The American Journal of Psychology},
+  volume  = {15},
+  number  = {1},
+  pages   = {72--101},
+  year    = {1904},
+  doi     = {10.2307/1412159},
+}
+
+% Classical test theory bible: reliability as true/observed variance ratio,
+% formal attenuation bound. Lord & Novick 1968.
+@book{lord1968statistical,
+  title     = {Statistical Theories of Mental Test Scores},
+  author    = {Lord, Frederic M. and Novick, Melvin R.},
+  year      = {1968},
+  publisher = {Addison-Wesley},
+  address   = {Reading, MA},
+}
+
+% Standard psychometrics text: correction for attenuation,
+% reliability-as-upper-bound, reliability conventions. Nunnally & Bernstein 1994.
+@book{nunnally1994psychometric,
+  title     = {Psychometric Theory},
+  author    = {Nunnally, Jum C. and Bernstein, Ira H.},
+  edition   = {3rd},
+  year      = {1994},
+  publisher = {McGraw-Hill},
+  address   = {New York},
+}
+
+% Standard generalizability-theory primer; reviewers expect it beside Cronbach.
+@book{shavelson1991generalizability,
+  title     = {Generalizability Theory: A Primer},
+  author    = {Shavelson, Richard J. and Webb, Noreen M.},
+  year      = {1991},
+  publisher = {Sage Publications},
+  address   = {Newbury Park, CA},
+}
+
+% =====================================================================
+% Concurrent / adjacent work on LLM-evaluation reproducibility and validity.
+% arXiv ids per NOVELTY_RESEARCH handoff; month-coded 2024-2026 preprints.
+% Verify against live arXiv abstract pages before camera-ready.
+% =====================================================================
+
+% ICC for single-model agentic eval (between/within-query variance, budgets).
+% VERIFIED 2026-05-30 (arXiv:2512.06710 abstract): authors + title corrected.
+@misc{mustahsan2025icc,
+  title  = {Stochasticity in Agentic Evaluations: Quantifying Inconsistency with Intraclass Correlation},
+  author = {Mustahsan, Zairah and Lim, Abel and Anand, Megna and Jain, Saahil and McCann, Bryan},
+  year   = {2025},
+  eprint = {2512.06710},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+}
+
+% Hidden measurement error (judge/prompt/temperature) in single-model LLM eval pipelines.
+% VERIFIED 2026-05-30 (arXiv:2604.11581 abstract): title corrected (NOT a G-theory paper).
+@misc{messing2026gtheory,
+  title  = {Hidden Measurement Error in {LLM} Pipelines Distorts Annotation, Evaluation, and Benchmarking},
+  author = {Messing, Solomon},
+  year   = {2026},
+  eprint = {2604.11581},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+}
+
+% Construct validity in LLM benchmarks (survey of 445 benchmarks).
+% VERIFIED 2026-05-30 (arXiv:2511.04703 abstract): full title + first author.
+@misc{bean2025construct,
+  title  = {Measuring what Matters: Construct Validity in Large Language Model Benchmarks},
+  author = {Bean, Andrew M. and others},
+  year   = {2025},
+  eprint = {2511.04703},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  note   = {NeurIPS 2025 Datasets and Benchmarks Track},
+}
+
+% Adding error bars to evals: paired difference, power, samples to compare 2 models.
+@misc{miller2024errorbars,
+  title  = {Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations},
+  author = {Miller, Evan},
+  year   = {2024},
+  eprint = {2411.00640},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+}
+
+% CARE: confounder-aware aggregation / correlated judge errors.
+% VERIFIED 2026-05-30 (arXiv:2603.00039 abstract): authors + title.
+@misc{care2026,
+  title  = {{CARE}: Confounder-Aware Aggregation for Reliable {LLM} Evaluation},
+  author = {Zhao, Jitian and Shin, Changho and Huang, Tzu-Heng and
+            Namburi GNVV, Satya Sai Srinath and Sala, Frederic},
+  year   = {2026},
+  eprint = {2603.00039},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+}
+
+% Behavioral fingerprints: output-embedding distributions, black-box endpoint drift.
+% VERIFIED 2026-05-30 (arXiv:2603.19022 abstract): authors + title.
+@misc{behavioralfingerprints2026,
+  title  = {Behavioral Fingerprints for {LLM} Endpoint Stability and Identity},
+  author = {Leshin, Jonah and Shah, Manish and Timmis, Ian and Kang, Daniel},
+  year   = {2026},
+  eprint = {2603.19022},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+}
+
+@article{gebru2021datasheets,
+  title   = {Datasheets for Datasets},
+  author  = {Gebru, Timnit and Morgenstern, Jamie and Vecchione, Briana and Vaughan, Jennifer Wortman and Wallach, Hanna and Daum{\'e} III, Hal and Crawford, Kate},
+  journal = {Communications of the ACM},
+  volume  = {64},
+  number  = {12},
+  pages   = {86--92},
+  year    = {2021},
+}
+
+@inproceedings{mitchell2019modelcards,
+  title     = {Model Cards for Model Reporting},
+  author    = {Mitchell, Margaret and Wu, Simone and Zaldivar, Andrew and Barnes, Parker and Vasserman, Lucy and Hutchinson, Ben and Spitzer, Elena and Raji, Inioluwa Deborah and Gebru, Timnit},
+  booktitle = {Proceedings of the Conference on Fairness, Accountability, and Transparency (FAT*)},
+  pages     = {220--229},
+  year      = {2019},
+}
+
+@article{koo2016guideline,
+  title   = {A Guideline of Selecting and Reporting Intraclass Correlation Coefficients for Reliability Research},
+  author  = {Koo, Terry K. and Li, Mae Y.},
+  journal = {Journal of Chiropractic Medicine},
+  volume  = {15},
+  number  = {2},
+  pages   = {155--163},
+  year    = {2016},
+}
+
+
+
+@book{ngss2013next,
+  title={Next generation science standards: For states, by states},
+  author={NGSS Lead States},
+  year={2013},
+  publisher={National Academies Press}
+}
+
+@article{hare2020extending,
+  title={On extending NLP techniques from the categorical to the latent space: KL divergence, Zipf's law, and similarity search},
+  author={Hare, Adam and Chen, Yu and Liu, Yinan and Liu, Zhenming and Brinton, Christopher G},
+  journal={arXiv preprint arXiv:2012.01941},
+  year={2020}
+}
+
+@article{shannon1951prediction,
+  author    = {Shannon, Claude E.},
+  title     = {Prediction and Entropy of Printed English},
+  journal   = {Bell System Technical Journal},
+  volume    = {30},
+  number    = {1},
+  pages     = {50--64},
+  year      = {1951},
+  publisher = {American Telephone and Telegraph Company},
+  doi       = {10.1002/j.1538-7305.1951.tb01366.x}
+}
+
+@article{gu2024survey,
+  title={A Survey on LLM-as-a-Judge},
+  author={Gu, Jiawei and Jiang, Xuhui and Shi, Zhichao and Tan, Hexiang and Zhai, Xuehao and Xu, Chengjin and Li, Wei and Shen, Yinghan and Ma, Shengjie and Liu, Honghao and others},
+  journal={arXiv e-prints},
+  pages={arXiv--2411},
+  year={2024}
+}
+
+@article{friedland2024pplqa,
+  title={PPLqa: An Unsupervised Information-Theoretic Quality Metric for Comparing Generative Large Language Models},
+  author={Friedland, Gerald and Huang, Xin and Cui, Yueying and Kapoor, Vishaal and Khetan, Ashish and Das, Sanjiv},
+  journal={arXiv e-prints},
+  pages={arXiv--2411},
+  year={2024}
+}
+
+@article{liusie-etal-2024-llm,
+  title={LLM Comparative Assessment: Zero-shot NLG Evaluation through Pairwise Comparisons using Large Language Models},
+  author={Liusie, Adian and Manakul, Potsawee and Gales, Mark JF},
+  year={2024},
+}
+
+
+@book{sutton2018reinforcement,
+  title={Reinforcement learning: An introduction},
+  author={Sutton, Richard S and Barto, Andrew G},
+  year={2018},
+  publisher={MIT press}
+}
+
+
+@inproceedings{reimers-2019-sentence-bert,
+  title = "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks",
+  author = "Reimers, Nils and Gurevych, Iryna",
+  booktitle = "Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing",
+  month = "11",
+  year = "2019",
+  publisher = "Association for Computational Linguistics",
+  url = "https://arxiv.org/abs/1908.10084",
+}
+
+@inproceedings{reimers2019sentence,
+  title={Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks},
+  author={Reimers, Nils and Gurevych, Iryna},
+  booktitle={Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP)},
+  pages={3982--3992},
+  year={2019}
+}
+
+@article{jin2021disease,
+  title={What disease does this patient have? a large-scale open domain question answering dataset from medical exams},
+  author={Jin, Di and Pan, Eileen and Oufattole, Nassim and Weng, Wei-Hung and Fang, Hanyi and Szolovits, Peter},
+  journal={Applied Sciences},
+  volume={11},
+  number={14},
+  pages={6421},
+  year={2021},
+  publisher={MDPI}
+}
+
+@article{wei2022chain,
+  title={Chain-of-thought prompting elicits reasoning in large language models},
+  author={Wei, Jason and Wang, Xuezhi and Schuurmans, Dale and Bosma, Maarten and Xia, Fei and Chi, Ed and Le, Quoc V and Zhou, Denny and others},
+  journal={Advances in neural information processing systems},
+  volume={35},
+  pages={24824--24837},
+  year={2022}
+}
+
+
+
+@inproceedings{huh2024platonic,
+  title={The platonic representation hypothesis},
+  author={Huh, Minyoung and Cheung, Brian and Wang, Tongzhou and Isola, Phillip},
+  booktitle={International Conference on Machine Learning},
+  year={2024},
+  organization={PMLR}
+}
+
+@book{who1993icd10,
+  title={International Statistical Classification of Diseases and Related Health Problems, 10th Revision (ICD-10), Volume 1: Tabular List},
+  author={{World Health Organization}},
+  year={1992},
+  publisher={World Health Organization},
+  address={Geneva}
+}
+
+
+@book{williams2006gaussian,
+  title={Gaussian processes for machine learning},
+  author={Williams, Christopher KI and Rasmussen, Carl Edward},
+  volume={2},
+  number={3},
+  year={2006},
+  publisher={MIT press Cambridge, MA}
+}
+
+@article{wei2022chain,
+  title={Chain-of-thought prompting elicits reasoning in large language models},
+  author={Wei, Jason and Wang, Xuezhi and Schuurmans, Dale and Bosma, Maarten and Xia, Fei and Chi, Ed and Le, Quoc V and Zhou, Denny and others},
+  journal={Advances in neural information processing systems},
+  volume={35},
+  pages={24824--24837},
+  year={2022}
+}
+
+
+@book{mitzenmacher2017probability,
+  title={Probability and computing: Randomization and probabilistic techniques in algorithms and data analysis},
+  author={Mitzenmacher, Michael and Upfal, Eli},
+  year={2017},
+  publisher={Cambridge university press}
+}
+
+@article{oh2019combinatorial,
+  title={Combinatorial bayesian optimization using the graph cartesian product},
+  author={Oh, Changyong and Tomczak, Jakub and Gavves, Efstratios and Welling, Max},
+  journal={Advances in Neural Information Processing Systems},
+  volume={32},
+  year={2019}
+}
+
+@inproceedings{venkatasubramanian2011johnson,
+  title={The Johnson-Lindenstrauss transform: an empirical study},
+  author={Venkatasubramanian, Suresh and Wang, Qiushi},
+  booktitle={2011 Proceedings of the Thirteenth Workshop on Algorithm Engineering and Experiments (ALENEX)},
+  pages={164--173},
+  year={2011},
+  organization={SIAM}
+}
+
+@article{shiffrin2008survey,
+  title={A survey of model evaluation approaches with a tutorial on hierarchical Bayesian methods},
+  author={Shiffrin, Richard M and Lee, Michael D and Kim, Woojae and Wagenmakers, Eric-Jan},
+  journal={Cognitive Science},
+  volume={32},
+  number={8},
+  pages={1248--1284},
+  year={2008},
+  publisher={Wiley Online Library}
+}
+
+@book{pelikan2005hierarchical,
+  title={Hierarchical Bayesian optimization algorithm},
+  author={Pelikan, Martin and Pelikan, Martin},
+  year={2005},
+  publisher={Springer}
+}
+
+@article{frazier2018tutorial,
+  title={A tutorial on Bayesian optimization},
+  author={Frazier, Peter I},
+  journal={arXiv preprint arXiv:1807.02811},
+  year={2018}
+}
+
+@article{casper2023open,
+  title={Open problems and fundamental limitations of reinforcement learning from human feedback},
+  author={Casper, Stephen and Davies, Xander and Shi, Claudia and Gilbert, Thomas Krendl and Scheurer, J{\'e}r{\'e}my and Rando, Javier and Freedman, Rachel and Korbak, Tomasz and Lindner, David and Freire, Pedro and others},
+  journal={arXiv preprint arXiv:2307.15217},
+  year={2023}
+}
+
+@article{luong2024reft,
+  title={Reft: Reasoning with reinforced fine-tuning},
+  author={Luong, Trung Quoc and Zhang, Xinbo and Jie, Zhanming and Sun, Peng and Jin, Xiaoran and Li, Hang},
+  journal={arXiv preprint arXiv:2401.08967},
+  year={2024}
+}
+
+@article{lang2024fine,
+  title={Fine-Tuning Language Models with Reward Learning on Policy},
+  author={Lang, Hao and Huang, Fei and Li, Yongbin},
+  journal={arXiv preprint arXiv:2403.19279},
+  year={2024}
+}
+
+@article{he2021automl,
+  title={AutoML: A survey of the state-of-the-art},
+  author={He, Xin and Zhao, Kaiyong and Chu, Xiaowen},
+  journal={Knowledge-based systems},
+  volume={212},
+  pages={106622},
+  year={2021},
+  publisher={Elsevier}
+}
+
+
+@article{jelinek1977perplexity,
+title={Perplexity—a measure of the difficulty of speech recognition tasks},
+author={Jelinek, Fred and Mercer, Robert L and Bahl, Lalit R and Baker, James K},
+journal={The Journal of the Acoustical Society of America},
+volume={62},
+number={S1},
+pages={S63--S63},
+year={1977},
+publisher={Acoustical Society of America}
+}
+
+@inproceedings{rebuffel2021data,
+  title={Data-QuestEval: A Referenceless Metric for Data-to-Text Semantic Evaluation},
+  author={Rebuffel, Clement and Scialom, Thomas and Soulier, Laure and Piwowarski, Benjamin and Lamprier, Sylvain and Staiano, Jacopo and Scoutheeten, Geoffrey and Gallinari, Patrick},
+  booktitle={Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing},
+  pages={8029--8036},
+  year={2021}
+}
+
+@inproceedings{fabbri-etal-2022-qafacteval,
+  title={QAFactEval: Improved QA-Based Factual Consistency Evaluation for Summarization},
+  author={Fabbri, Alexander Richard and Wu, Chien-Sheng and Liu, Wenhao and Xiong, Caiming},
+  booktitle={Proceedings of the 2022 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies},
+  pages={2587--2601},
+  year={2022}
+}
+
+@article{deutsch2020questionanswering,
+  title={Towards Question-Answering as an Automatic Metric for Evaluating the Content Quality of a Summary},
+  author={Deutsch, Daniel and Bedrax-Weiss, Tania and Roth, Dan},
+  journal={Transactions of the Association for Computational Linguistics},
+  volume={9},
+  pages={774--789},
+  year={2021}
+}
+
+
+@article{chang2024survey,
+  title={A survey on evaluation of large language models},
+  author={Chang, Yupeng and Wang, Xu and Wang, Jindong and Wu, Yuan and Yang, Linyi and Zhu, Kaijie and Chen, Hao and Yi, Xiaoyuan and Wang, Cunxiang and Wang, Yidong and others},
+  journal={ACM Transactions on Intelligent Systems and Technology},
+  volume={15},
+  number={3},
+  pages={1--45},
+  year={2024},
+  publisher={ACM New York, NY}
+}
+
+@inproceedings{weng2020towards,
+  title={Towards enhancing faithfulness for neural machine translation},
+  author={Weng, Rongxiang and Yu, Heng and Wei, Xiangpeng and Luo, Weihua},
+  booktitle={Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  pages={2675--2684},
+  year={2020}
+}
+
+@article{zhao2023survey,
+  title={A survey of large language models},
+  author={Zhao, Wayne Xin and Zhou, Kun and Li, Junyi and Tang, Tianyi and Wang, Xiaolei and Hou, Yupeng and Min, Yingqian and Zhang, Beichen and Zhang, Junjie and Dong, Zican and others},
+  journal={arXiv preprint arXiv:2303.18223},
+  year={2023}
+}
+
+@inproceedings{maynez2020faithfulness,
+  title={On Faithfulness and Factuality in Abstractive Summarization},
+  author={Maynez, Joshua and Narayan, Shashi and Bohnet, Bernd and McDonald, Ryan},
+  booktitle={Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics},
+  pages={1906--1919},
+  year={2020}
+}
+
+@inproceedings{lin2004rouge,
+  title={Rouge: A package for automatic evaluation of summaries},
+  author={Lin, Chin-Yew},
+  booktitle={Text summarization branches out},
+  pages={74--81},
+  year={2004}
+}
+
+@inproceedings{papineni2002bleu,
+  title={Bleu: a method for automatic evaluation of machine translation},
+  author={Papineni, Kishore and Roukos, Salim and Ward, Todd and Zhu, Wei-Jing},
+  booktitle={Proceedings of the 40th annual meeting of the Association for Computational Linguistics},
+  pages={311--318},
+  year={2002}
+}
+
+@inproceedings{nie2019adversarial,
+  title={Adversarial NLI: A New Benchmark for Natural Language Understanding},
+  author={Nie, Yixin and Williams, Adina and Dinan, Emily and Bansal, Mohit and Weston, Jason and Kiela, Douwe},
+  booktitle={Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics},
+  pages={4885--4901},
+  year={2020}
+}
+
+
+@inproceedings{lin2022truthfulqa,
+  title={TruthfulQA: Measuring How Models Mimic Human Falsehoods},
+  author={Lin, Stephanie and Hilton, Jacob and Evans, Owain},
+  booktitle={Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages={3214--3252},
+  year={2022}
+}
+
+
+@inproceedings{zellers2019hellaswag,
+  title={HellaSwag: Can a Machine Really Finish Your Sentence?},
+  author={Zellers, Rowan and Holtzman, Ari and Bisk, Yonatan and Farhadi, Ali and Choi, Yejin},
+  booktitle={Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics},
+  pages={4791--4800},
+  year={2019}
+}
+
+
+@inproceedings{mitchell2023comparing,
+  title={Comparing Humans, GPT-4, and GPT-4V On Abstraction and Reasoning Tasks},
+  author={Mitchell, Melanie and Palmarini, Alessandro B and Moskvichev, Arsenii Kirillovich},
+  booktitle={AAAI 2024 Workshop on''Are Large Language Models Simply Causal Parrots?''},
+  year={2023}
+}
+
+@inproceedings{hendrycks2020measuring,
+  title={Measuring Massive Multitask Language Understanding},
+  author={Hendrycks, Dan and Burns, Collin and Basart, Steven and Zou, Andy and Mazeika, Mantas and Song, Dawn and Steinhardt, Jacob},
+  booktitle={International Conference on Learning Representations},
+  year={2020}
+}
+
+@article{zhou2023don,
+  title={Don't Make Your LLM an Evaluation Benchmark Cheater},
+  author={Zhou, Kun and Zhu, Yutao and Chen, Zhipeng and Chen, Wentong and Zhao, Wayne Xin and Chen, Xu and Lin, Yankai and Wen, Ji-Rong and Han, Jiawei},
+  journal={arXiv preprint arXiv:2311.01964},
+  year={2023}
+}
+
+@misc{huggingface_llm_leaderboard,
+  title        = {Open LLM Leaderboard},
+  author       = {HuggingFace},
+  howpublished = {Hugging Face, Inc.},
+  year         = {2024},
+  url          = {https://huggingface.co/open-llm-leaderboard}
+}
+
+@misc{huggingface,
+  author = {{Hugging Face}},
+  title = {Hugging Face: The AI community building the future},
+  url = {https://huggingface.co},
+}
+
+
+@inproceedings{andoni2011near,
+  title={Near linear lower bound for dimension reduction in l1},
+  author={Andoni, Alexandr and Charikar, Moses S and Neiman, Ofer and Nguyen, Huy L},
+  booktitle={2011 IEEE 52nd Annual Symposium on Foundations of Computer Science},
+  pages={315--323},
+  year={2011},
+  organization={IEEE}
+}
+
+
+@article{devroye2018total,
+  title={The total variation distance between high-dimensional Gaussians with the same mean},
+  author={Devroye, Luc and Mehrabian, Abbas and Reddad, Tommy},
+  journal={arXiv preprint arXiv:1810.08693},
+  year={2018}
+}
+
+@article{aynetdinov2024semscore,
+  title={SemScore: Automated Evaluation of Instruction-Tuned LLMs based on Semantic Textual Similarity},
+  author={Aynetdinov, Ansar and Akbik, Alan},
+  journal={arXiv preprint arXiv:2401.17072},
+  year={2024}
+}
+
+@article{candes2006robust,
+  title={Robust uncertainty principles: Exact signal reconstruction from highly incomplete frequency information},
+  author={Cand{\`e}s, Emmanuel J and Romberg, Justin and Tao, Terence},
+  journal={IEEE Transactions on information theory},
+  volume={52},
+  number={2},
+  pages={489--509},
+  year={2006},
+  publisher={IEEE}
+}
+
+@article{rohe2011spectral,
+  title={Spectral clustering and the high-dimensional stochastic blockmodel},
+  author={Rohe, Karl and Chatterjee, Sourav and Yu, Bin},
+  year={2011}
+}
+
+@article{wolfe2013nonparametric,
+  title={Nonparametric graphon estimation},
+  author={Wolfe, Patrick J and Olhede, Sofia C},
+  journal={arXiv preprint arXiv:1309.5936},
+  year={2013}
+}
+
+@inproceedings{braverman2010ams,
+  title={AMS Without 4-Wise Independence on Product Domains},
+  author={Braverman, Vladimir and Chung, Kai-Min and Liu, Zhenming and Mitzenmacher, Michael and Ostrovsky, Rafail},
+  booktitle={27th International Symposium on Theoretical Aspects of Computer Science-STACS 2010},
+  pages={119--130},
+  year={2010}
+}
+
+@article{rohe2011spectral,
+  title={Spectral clustering and the high-dimensional stochastic blockmodel},
+  author={Rohe, Karl and Chatterjee, Sourav and Yu, Bin},
+  year={2011}
+}
+
+@article{li2017world,
+  title={From which world is your graph},
+  author={Li, Cheng and Wong, Felix M and Liu, Zhenming and Kanade, Varun},
+  journal={Advances in Neural Information Processing Systems},
+  volume={30},
+  year={2017}
+}
+
+@book{goldreich2001foundations,
+  title={Foundations of cryptography: volume 2, basic applications},
+  author={Goldreich, Oded},
+  volume={2},
+  year={2001},
+  publisher={Cambridge university press}
+}
+
+@phdthesis{vadhan1999study,
+  title={A study of statistical zero-knowledge proofs},
+  author={Vadhan, Salil Pravin},
+  year={1999},
+  school={Massachusetts Institute of Technology}
+}
+
+@incollection{indyk20178,
+  title={8: low-distortion embeddings of finite metric spaces},
+  author={Indyk, Piotr and Matou{\v{s}}ek, Ji{\v{r}}{\'\i} and Sidiropoulos, Anastasios},
+  booktitle={Handbook of discrete and computational geometry},
+  pages={211--231},
+  year={2017},
+  publisher={Chapman and Hall/CRC}
+}
+
+@article{bourgain1985lipschitz,
+  title={On Lipschitz embedding of finite metric spaces in Hilbert space},
+  author={Bourgain, Jean},
+  journal={Israel Journal of Mathematics},
+  volume={52},
+  pages={46--52},
+  year={1985},
+  publisher={Springer}
+}
+
+
+%weimin adding
+% LLM benchmark, chatbot 
+@article{chiang2024chatbot,
+  title={Chatbot arena: An open platform for evaluating llms by human preference},
+  author={Chiang, Wei-Lin and Zheng, Lianmin and Sheng, Ying and Angelopoulos, Anastasios Nikolas and Li, Tianle and Li, Dacheng and Zhang, Hao and Zhu, Banghua and Jordan, Michael and Gonzalez, Joseph E and others},
+  journal={arXiv preprint arXiv:2403.04132},
+  year={2024}
+}
+
+% evaluation
+
+@inproceedings{bang2023multitask,
+  title={A Multitask, Multilingual, Multimodal Evaluation of ChatGPT on Reasoning, Hallucination, and Interactivity},
+  author={Bang, Yejin and Cahyawijaya, Samuel and Lee, Nayeon and Dai, Wenliang and Su, Dan and Wilie, Bryan and Lovenia, Holy and Ji, Ziwei and Yu, Tiezheng and Chung, Willy and others},
+  booktitle={Proceedings of the 13th International Joint Conference on Natural Language Processing and the 3rd Conference of the Asia-Pacific Chapter of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages={675--718},
+  year={2023}
+}
+
+@article{bian2023chatgpt,
+  title={Chatgpt is a knowledgeable but inexperienced solver: An investigation of commonsense problem in large language models},
+  author={Bian, Ning and Han, Xianpei and Sun, Le and Lin, Hongyu and Lu, Yaojie and He, Ben and Jiang, Shanshan and Dong, Bin},
+  booktitle={Proceedings of the 2024 Joint International Conference on Computational Linguistics, Language Resources and Evaluation},
+  pages = "3098--3110",
+  year={2024}
+}
+
+
+
+@inproceedings{lai2023chatgpt,
+  title={ChatGPT Beyond English: Towards a Comprehensive Evaluation of Large Language Models in Multilingual Learning},
+  author={Lai, Viet and Ngo, Nghia and Veyseh, Amir Pouran Ben and Mẫn, Hiếu and Dernoncourt, Franck and Bui, Trung and Nguyen, Thien},
+  booktitle={Findings of the Association for Computational Linguistics: EMNLP 2023},
+  pages={13171--13189},
+  year={2023}
+}
+
+
+@inproceedings{gekhman2023trueteacher,
+  title={TrueTeacher: Learning Factual Consistency Evaluation with Large Language Models},
+  author={Gekhman, Zorik and Herzig, Jonathan and Aharoni, Roee and Elkind, Chen and Szpektor, Idan},
+  booktitle={Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing},
+  pages={2053--2070},
+  year={2023}
+}
+
+% rF
+@article{kaelbling1996reinforcement,
+  title={Reinforcement learning: A survey},
+  author={Kaelbling, Leslie Pack and Littman, Michael L and Moore, Andrew W},
+  journal={Journal of artificial intelligence research},
+  volume={4},
+  pages={237--285},
+  year={1996}
+}
+@inproceedings{le2019tree,
+  title={Tree-Sliced Variants of Wasserstein Distances},
+  author={Le, Tam and Yamada, Makoto and Fukumizu, Kenji and Cuturi, Marco},
+  booktitle={Advances in Neural Information Processing Systems (NeurIPS)},
+  year={2019}
+}
+@inproceedings{takezawa2021supervised,
+  title={Supervised Tree-{W}asserstein Distance},
+  author={Takezawa, Yuki and Sato, Ryoma and Yamada, Makoto},
+  booktitle={Proceedings of the 38th International Conference on Machine Learning (ICML)},
+  year={2021}
+}
+@inproceedings{cuturi2013sinkhorn,
+  title={Sinkhorn Distances: Lightspeed Computation of Optimal Transport},
+  author={Cuturi, Marco},
+  booktitle={Advances in Neural Information Processing Systems (NeurIPS)},
+  year={2013}
+}
+@inproceedings{indyk2003fast,
+  title={Fast Image Retrieval via Embeddings},
+  author={Indyk, Piotr and Thaper, Nitin},
+  booktitle={3rd International Workshop on Statistical and Computational Theories of Vision},
+  year={2003}
+}
+@inproceedings{heineman2025signal,
+  title={Signal and Noise: A Framework for Reducing Uncertainty in Language Model Evaluation},
+  author={Heineman, David and others},
+  booktitle={Advances in Neural Information Processing Systems (NeurIPS)},
+  year={2025}
+}
+@inproceedings{yauney2026microbench,
+  title={How Reliable is Language Model Micro-Benchmarking?},
+  author={Yauney, Gregory and others},
+  booktitle={International Conference on Learning Representations (ICLR)},
+  year={2026}
+}
+@article{polo2024tinybenchmarks,
+  title={tinyBenchmarks: Evaluating LLMs with Fewer Examples},
+  author={Polo, Felipe Maia and Weber, Lucas and Choshen, Leshem and Sun, Yuekai and Xu, Gongjun and Yurochkin, Mikhail},
+  journal={arXiv preprint arXiv:2402.14992},
+  year={2024}
+}
